@@ -9,7 +9,7 @@ export const profile: {
   fullName: "Henrique Ferreira",
   tagline: "Software engineer, currently working in OT cybersecurity.",
   interests: "Cybersec, Machine Learning, Astrophysics",
-  note: "BYI: I'm not interested on internships / non-remote jobs; I hate audios; I hv mod/sev ADHD; I usually forget answering people",
+  note: "BYI: I'm not interested on internships / non-remote jobs; I don't listen to long audios; I hv mod/sev ADHD; I usually forget answering people",
 };
 
 export type AboutRow = { label: string; value: string };

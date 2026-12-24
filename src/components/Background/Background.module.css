@@ -23,7 +23,7 @@
   );
 }
 
-/* Holds Killua. Each page moves and scales it to a new framing. */
+/* Holds Killua. It has two framings: Home, and one shared by all other pages. */
 .camera {
   position: absolute;
   right: -3vw;
@@ -49,31 +49,14 @@
   mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
 }
 
-.root[data-route="about"] .camera {
+.root:not([data-route="home"]) .camera {
   transform: translate(25%, 0);
   opacity: 0.75;
 }
 
-.root[data-route="projects"] .camera {
-  transform: translate(31%, 5%) scale(1.16);
-  opacity: 0.75;
-}
-
-.root[data-route="resume"] .camera {
-  transform: translate(17%, 9%) scale(1.32);
-}
-
 /* the sky trails behind at a third of the distance, for depth */
-.root[data-route="about"] .sky {
+.root:not([data-route="home"]) .sky {
   transform: translate(7%, 0);
-}
-
-.root[data-route="projects"] .sky {
-  transform: translate(9%, 3%);
-}
-
-.root[data-route="resume"] .sky {
-  transform: translate(5%, 4%);
 }
 
 .surge {
@@ -134,10 +117,6 @@
   opacity: 0;
 }
 
-.root[data-route="resume"] .scrimPage {
-  opacity: 0.75;
-}
-
 @media (max-width: 900px), (max-height: 480px) {
   .sky {
     background: radial-gradient(
@@ -156,15 +135,9 @@
     opacity: 0.5;
   }
 
-  .root[data-route="about"] .camera,
-  .root[data-route="projects"] .camera {
+  .root:not([data-route="home"]) .camera {
     transform: translate(6%, 8%) scale(1.12);
     opacity: 0.22;
-  }
-
-  .root[data-route="resume"] .camera {
-    transform: translate(-4%, 26%) scale(1.05);
-    opacity: 0.7;
   }
 
   .scrimHome {

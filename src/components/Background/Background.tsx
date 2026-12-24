@@ -33,8 +33,8 @@ export default function Background({ route }: { route: Route }) {
             </video>
           )}
         </div>
-        {/* remounted on every page change: a short surge of light */}
-        <div key={route} className={styles.surge} />
+        {/* remounted when entering or leaving Home: a short surge of light */}
+        <div key={route === "home" ? "home" : "page"} className={styles.surge} />
       </div>
       <div className={styles.scrimHome} />
       <div className={styles.scrimPage} />

@@ -14,11 +14,6 @@
 
 .label {
   color: var(--muted);
-  transition: color 200ms;
-}
-
-.row:hover .label {
-  color: var(--accent);
 }
 
 .value {

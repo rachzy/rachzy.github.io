@@ -18,7 +18,7 @@ test("about rows keep the spec order and values", () => {
 
 test("profile copy is verbatim", () => {
   expect(profile.note).toBe(
-    "BYI: I'm not interested on internships / non-remote jobs; I hate audios; I hv mod/sev ADHD; I usually forget answering people"
+    "BYI: I'm not interested on internships / non-remote jobs; I don't listen to long audios; I hv mod/sev ADHD; I usually forget answering people"
   );
   expect(profile.tagline).toBe(
     "Software engineer, currently working in OT cybersecurity."

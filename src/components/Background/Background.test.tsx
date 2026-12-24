@@ -34,3 +34,15 @@ test("keeps the same video when the route changes, so it glides", () => {
   expect(container.querySelector("video")).toBe(video);
   expect(container.firstChild).toHaveAttribute("data-route", "about");
 });
+
+test("only entering or leaving Home replays the surge of light", () => {
+  mockMatchMedia(false);
+  const { container, rerender } = render(<Background route="about" />);
+  const surge = () => container.querySelector(".surge");
+  const first = surge();
+  expect(first).not.toBeNull();
+  rerender(<Background route="projects" />);
+  expect(surge()).toBe(first);
+  rerender(<Background route="home" />);
+  expect(surge()).not.toBe(first);
+});
