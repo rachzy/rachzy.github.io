@@ -22,7 +22,7 @@ export const aboutRows: AboutRow[] = [
     label: "Tech fields",
     value: "Cybersecurity, AI/Harness Engineering, Automation, Web",
   },
-  { label: "Based in", value: "Uberlândia, Brasil" },
+  { label: "Based in", value: "Uberlândia, Brazil" },
   {
     label: "Languages",
     value: "Portuguese (native), English (fluent), Japanese (learning)",
