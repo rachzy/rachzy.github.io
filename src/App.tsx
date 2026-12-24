@@ -1,6 +1,7 @@
-import type { ComponentType } from "react";
+import type { ComponentType, CSSProperties } from "react";
 import Background from "./components/Background/Background";
-import Card from "./components/Card/Card";
+import Identity from "./components/Identity/Identity";
+import Menu from "./components/Menu/Menu";
 import { Route, useHashRoute } from "./hooks/useHashRoute";
 import { useRouteTransition } from "./hooks/useRouteTransition";
 import styles from "./App.module.css";
@@ -18,19 +19,24 @@ const pages: Record<Route, ComponentType> = {
 
 export default function App() {
   const route = useHashRoute();
-  const { shown, leaving } = useRouteTransition(route);
+  const { shown, leaving, direction } = useRouteTransition(route);
   const Page = pages[shown];
+  // The background, name and menu follow the click at once and never remount,
+  // so they glide. The page content leaves first, then the new one comes in.
   return (
     <>
-      <Background />
-      <Card route={route}>
-        <div
-          key={shown}
-          className={leaving ? `${styles.page} ${styles.leaving}` : styles.page}
-        >
-          <Page />
-        </div>
-      </Card>
+      <Background route={route} />
+      <Identity compact={route !== "home"} heading={shown === "home"} />
+      <Menu active={route} />
+      <main
+        key={shown}
+        className={styles.page}
+        data-route={shown}
+        data-leaving={leaving ? "" : undefined}
+        style={{ "--dir": direction } as CSSProperties}
+      >
+        <Page />
+      </main>
     </>
   );
 }

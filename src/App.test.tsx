@@ -48,3 +48,11 @@ test("reduced motion swaps pages without waiting", async () => {
     await screen.findByRole("heading", { level: 1, name: "About" })
   ).toBeInTheDocument();
 });
+
+test("the menu link is not rebuilt when the page changes", async () => {
+  renderAt("");
+  const link = screen.getByRole("link", { name: "About" });
+  userEvent.click(link);
+  await screen.findByRole("heading", { level: 1, name: "About" });
+  expect(screen.getByRole("link", { name: "About" })).toBe(link);
+});

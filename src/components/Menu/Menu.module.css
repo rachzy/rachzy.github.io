@@ -1,0 +1,124 @@
+/* Every word stays the same element at one font size. Pages only change its
+   transform, so it shrinks and travels between the two layouts. */
+.menu {
+  --size: calc(108 * var(--u));
+  --row: calc(114.5 * var(--u));
+  --x: calc(85 * var(--u));
+  --top: calc(180 * var(--u));
+  --step: var(--row);
+  --scale: 1;
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+}
+
+.menu[data-compact="true"] {
+  --scale: 0.463;
+  --step: calc(62 * var(--u));
+  --x: calc(88 * var(--u));
+  /* centers the four words on the screen */
+  --top: calc(50 * var(--vh) - var(--row) / 2 - 1.5 * var(--step));
+}
+
+.link,
+.glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 50%;
+  transition: transform 800ms var(--ease);
+}
+
+.link {
+  font-size: var(--size);
+  line-height: var(--row);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: #5d7396;
+  transform: translate(var(--x), calc(var(--top) + var(--i) * var(--step)))
+    scale(var(--scale));
+  transition: transform 800ms var(--ease) calc(var(--i) * 45ms), color 300ms;
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.link[aria-current="page"] {
+  color: #fff;
+}
+
+.word {
+  display: inline-block;
+  transition: transform 400ms var(--ease);
+  animation: wordIn 900ms var(--ease) calc(120ms + var(--i) * 80ms) backwards;
+}
+
+.link:hover .word {
+  transform: translateX(0.12em);
+}
+
+/* the light behind the current word glides from one to the next */
+.glow {
+  width: calc(4.2 * var(--size));
+  height: var(--row);
+  margin-left: calc(-0.7 * var(--size));
+  transform-origin: calc(0.7 * var(--size)) 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(63, 169, 255, 0.42),
+    rgba(63, 169, 255, 0.12) 55%,
+    transparent
+  );
+  transform: translate(var(--x), calc(var(--top) + var(--active) * var(--step)))
+    scale(var(--scale));
+  pointer-events: none;
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}
+
+/* Small screens: the words land in one row under the name. */
+@media (max-width: 900px), (max-height: 480px) {
+  .menu {
+    --size: calc(68 * var(--u));
+    --row: calc(76 * var(--u));
+    --x: calc(var(--edge) - 3 * var(--u));
+    --top: calc(138 * var(--u));
+  }
+
+  .menu[data-compact="true"] {
+    --scale: 0.3;
+    --x: var(--edge);
+    --step: 0px;
+    --top: calc(var(--edge) + 72 * var(--u) - var(--row) / 2);
+    --col: min(100vw - 2 * var(--edge), 420px);
+  }
+
+  .menu[data-compact="true"] .link {
+    color: var(--muted);
+    transform: translate(calc(var(--x) + var(--at) * var(--col)), var(--top))
+      scale(var(--scale));
+  }
+
+  .menu[data-compact="true"] .link[aria-current="page"] {
+    color: #fff;
+  }
+
+  /* a finger-sized target around the shrunken word */
+  .menu[data-compact="true"] .link::after {
+    content: "";
+    position: absolute;
+    inset: -36px -30px;
+  }
+
+  .menu[data-compact="true"] .glow {
+    transform: translate(calc(var(--x) + var(--at) * var(--col)), var(--top))
+      scale(var(--scale));
+  }
+}

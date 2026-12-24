@@ -5,8 +5,10 @@ const pub = path.resolve(__dirname, "../public");
 const html = fs.readFileSync(path.join(pub, "index.html"), "utf8");
 
 test("index.html loads only fonts we use and no old CDNs", () => {
-  expect(html).toContain("Big+Shoulders+Display");
-  expect(html).toContain("Barlow");
+  expect(html).toContain("family=Outfit");
+  expect(html).not.toContain("Big+Shoulders+Display");
+  expect(html).not.toContain("Barlow");
+  expect(html).not.toContain("Noto+Sans+JP");
   expect(html).not.toContain("font-awesome");
   expect(html).not.toContain("iconify");
   expect(html).not.toContain("font-mfizz");

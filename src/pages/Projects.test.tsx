@@ -8,7 +8,7 @@ test("four projects in order with correct links", () => {
   const { container } = render(<Projects />);
   expect(
     screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)
-  ).toEqual(["Antares", "Larawag", "Shaula", "Fang"]);
+  ).toEqual(["Antares", "Shaula", "Fang", "Larawag"]);
   for (const n of ["Antares", "Larawag", "Shaula", "Fang"]) {
     expect(screen.getByRole("link", { name: `${n} on GitHub` })).toHaveAttribute(
       "href",
@@ -23,5 +23,6 @@ test("four projects in order with correct links", () => {
   const featured = container.querySelectorAll('article[data-featured="true"]');
   expect(featured).toHaveLength(1);
   expect(featured[0]).toHaveTextContent("Antares");
-  expect(screen.getByLabelText("Project pages")).toHaveTextContent("1");
+  // one page of projects needs no pager
+  expect(screen.queryByLabelText("Project pages")).toBeNull();
 });

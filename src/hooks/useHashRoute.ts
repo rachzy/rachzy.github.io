@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 
 export type Route = "home" | "about" | "projects" | "resume";
 
+/** In menu order. */
+export const ROUTES: Route[] = ["home", "about", "projects", "resume"];
+
 const HASHES: Record<string, Route> = {
   "": "home",
   "#": "home",

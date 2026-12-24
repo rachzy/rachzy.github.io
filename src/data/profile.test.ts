@@ -14,9 +14,6 @@ test("about rows keep the spec order and values", () => {
     "Currently studying",
   ]);
   expect(aboutRows[0].value).toBe("February 25th");
-  expect(aboutRows.filter((r) => r.groupStart).map((r) => r.label)).toEqual([
-    "Interests",
-  ]);
 });
 
 test("profile copy is verbatim", () => {

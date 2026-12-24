@@ -1,4 +1,6 @@
 .root {
+  --px: 0;
+  --py: 0;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -6,29 +8,137 @@
   background: var(--bg);
 }
 
+.sky,
+.camera {
+  transition: transform 1200ms var(--ease), opacity 800ms ease-out;
+}
+
 .sky {
   position: absolute;
-  inset: 0;
+  inset: -10%;
   background: radial-gradient(
-    ellipse 45% 60% at 72% 42%,
-    rgba(30, 110, 230, 0.26),
+    ellipse 45% 60% at 70% 43%,
+    rgba(30, 110, 230, 0.28),
     transparent 70%
   );
 }
 
-.hero {
+/* Holds Killua. Each page moves and scales it to a new framing. */
+.camera {
   position: absolute;
   right: -3vw;
-  top: -3vh;
-  height: 106vh;
+  top: calc(-3 * var(--vh));
+  height: calc(106 * var(--vh));
   aspect-ratio: 1 / 1;
-  object-fit: cover;
   mix-blend-mode: screen;
+  transform-origin: 45% 35%;
+}
+
+.drift {
+  position: absolute;
+  inset: 0;
+  transform: translate(calc(var(--px) * -12px), calc(var(--py) * -8px));
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
 }
 
-@media (max-width: 900px) {
+.root[data-route="about"] .camera {
+  transform: translate(25%, 0);
+  opacity: 0.75;
+}
+
+.root[data-route="projects"] .camera {
+  transform: translate(31%, 5%) scale(1.16);
+  opacity: 0.75;
+}
+
+.root[data-route="resume"] .camera {
+  transform: translate(17%, 9%) scale(1.32);
+}
+
+/* the sky trails behind at a third of the distance, for depth */
+.root[data-route="about"] .sky {
+  transform: translate(7%, 0);
+}
+
+.root[data-route="projects"] .sky {
+  transform: translate(9%, 3%);
+}
+
+.root[data-route="resume"] .sky {
+  transform: translate(5%, 4%);
+}
+
+.surge {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 42% 34% at 46% 31%,
+    rgba(80, 170, 255, 0.36),
+    transparent
+  );
+  opacity: 0;
+  animation: surge 1100ms ease-out;
+}
+
+@keyframes surge {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  18% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  40% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* Two shades cross-fade, keeping the text side dark enough to read. */
+.scrimHome,
+.scrimPage {
+  position: absolute;
+  inset: 0;
+  transition: opacity 800ms ease-out;
+}
+
+.scrimHome {
+  background: linear-gradient(90deg, rgba(3, 5, 11, 0.75) 28%, transparent 55%);
+}
+
+.scrimPage {
+  background: linear-gradient(
+    90deg,
+    rgba(3, 5, 11, 0.92) 52%,
+    rgba(3, 5, 11, 0.45) 78%,
+    rgba(3, 5, 11, 0.1)
+  );
+}
+
+.root[data-route="home"] .scrimPage,
+.root:not([data-route="home"]) .scrimHome {
+  opacity: 0;
+}
+
+.root[data-route="resume"] .scrimPage {
+  opacity: 0.75;
+}
+
+@media (max-width: 900px), (max-height: 480px) {
   .sky {
     background: radial-gradient(
       ellipse 80% 45% at 50% 36%,
@@ -37,12 +147,31 @@
     );
   }
 
-  .hero {
-    height: 844px;
+  .camera {
+    height: max(calc(90 * var(--vh)), 120vw);
     right: auto;
-    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    margin-left: calc(-0.36 * max(90 * var(--vh), 120vw));
+    opacity: 0.5;
+  }
+
+  .root[data-route="about"] .camera,
+  .root[data-route="projects"] .camera {
+    transform: translate(6%, 8%) scale(1.12);
+    opacity: 0.22;
+  }
+
+  .root[data-route="resume"] .camera {
+    transform: translate(-4%, 26%) scale(1.05);
     opacity: 0.7;
+  }
+
+  .scrimHome {
+    background: linear-gradient(180deg, transparent, rgba(3, 5, 11, 0.8) 62%);
+  }
+
+  .scrimPage {
+    background: linear-gradient(180deg, rgba(3, 5, 11, 0.7), transparent 40%);
   }
 }

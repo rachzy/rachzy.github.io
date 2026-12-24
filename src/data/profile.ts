@@ -12,7 +12,7 @@ export const profile: {
   note: "BYI: I'm not interested on internships / non-remote jobs; I hate audios; I hv mod/sev ADHD; I usually forget answering people",
 };
 
-export type AboutRow = { label: string; value: string; groupStart?: boolean };
+export type AboutRow = { label: string; value: string };
 
 export const aboutRows: AboutRow[] = [
   { label: "Birthday", value: "February 25th" },
@@ -30,7 +30,6 @@ export const aboutRows: AboutRow[] = [
   {
     label: "Interests",
     value: "Astrophysics & Cosmology, Sci-fi, Cybersecurity, Anime & Manga",
-    groupStart: true,
   },
   { label: "Currently playing", value: "Cyberpunk 2077, No Man's Sky, CS2" },
   { label: "Currently reading", value: "Kagurabachi, HxH" },

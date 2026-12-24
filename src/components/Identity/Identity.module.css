@@ -1,0 +1,86 @@
+.identity {
+  position: absolute;
+  z-index: 2;
+  left: calc(90 * var(--u));
+  top: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  transform-origin: 0 0;
+  transition: transform 800ms var(--ease);
+  animation: identityIn 700ms ease-out backwards;
+}
+
+.identity[data-compact="true"] {
+  transform: scale(0.7);
+}
+
+.avatar {
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 0 40px rgba(63, 169, 255, 0.45);
+}
+
+.nameBox {
+  transition: transform 800ms var(--ease);
+}
+
+/* centers the name on the photo once the full name is gone */
+.identity[data-compact="true"] .nameBox {
+  transform: translateY(calc(14 * var(--u)));
+}
+
+.name {
+  margin: 0;
+  font-size: calc(40 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.fullName {
+  margin: calc(4 * var(--u)) 0 0;
+  font-size: max(15px, calc(19 * var(--u)));
+  line-height: 1.25;
+  color: var(--text-3);
+  transition: opacity 300ms, transform 500ms var(--ease);
+}
+
+.identity[data-compact="true"] .fullName {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@keyframes identityIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px), (max-height: 480px) {
+  .identity {
+    left: var(--edge);
+    top: var(--edge);
+    gap: calc(14 * var(--u));
+  }
+
+  .avatar {
+    width: calc(60 * var(--u));
+    height: calc(60 * var(--u));
+  }
+
+  .name {
+    font-size: calc(30 * var(--u));
+  }
+
+  .fullName {
+    font-size: max(14px, calc(16 * var(--u)));
+  }
+
+  .identity[data-compact="true"] .nameBox {
+    transform: translateY(calc(12 * var(--u)));
+  }
+}
