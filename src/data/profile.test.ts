@@ -14,14 +14,11 @@ test("about rows keep the spec order and values", () => {
     "Currently studying",
   ]);
   expect(aboutRows[0].value).toBe("February 25th");
-  expect(aboutRows.filter((r) => r.groupStart).map((r) => r.label)).toEqual([
-    "Interests",
-  ]);
 });
 
 test("profile copy is verbatim", () => {
   expect(profile.note).toBe(
-    "BYI: I'm not interested on internships / non-remote jobs; I hate audios; I hv mod/sev ADHD; I usually forget answering people"
+    "BYI: I'm not interested on internships / non-remote jobs; I don't listen to long audios; I hv mod/sev ADHD; I usually forget answering people"
   );
   expect(profile.tagline).toBe(
     "Software engineer, currently working in OT cybersecurity."

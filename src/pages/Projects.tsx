@@ -1,10 +1,10 @@
 import { useState } from "react";
-import PageHeader from "../components/PageHeader/PageHeader";
 import Pager from "../components/Pager/Pager";
 import { GlobeIcon, projectIcons, socialIcons } from "../components/icons";
 import { PROJECTS_PER_PAGE, projects } from "../data/projects";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { paginate } from "../utils/paginate";
+import { rise } from "../utils/rise";
 import styles from "./Projects.module.css";
 
 export default function Projects() {
@@ -15,9 +15,9 @@ export default function Projects() {
 
   return (
     <>
-      <PageHeader title="Projects" />
-      <div className={styles.grid}>
-        {view.items.map((p) => {
+      <h1 className="visuallyHidden">Projects</h1>
+      <div className={styles.list}>
+        {view.items.map((p, i) => {
           const Icon = projectIcons[p.id];
           return (
             <article
@@ -25,11 +25,10 @@ export default function Projects() {
               className={styles.project}
               data-featured={p.featured ? "true" : undefined}
               data-reduced-motion={reduced ? "true" : undefined}
+              {...rise(i * 2)}
             >
-              <div className={styles.top}>
-                <Icon size={36} className={styles.icon} />
-                <h2 className={styles.name}>{p.name}</h2>
-              </div>
+              <Icon size={48} className={styles.icon} />
+              <h2 className={styles.name}>{p.name}</h2>
               <p className={styles.description}>{p.description}</p>
               <div className={styles.links}>
                 <a
@@ -39,7 +38,7 @@ export default function Projects() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <GithubIcon size={20} />
+                  <GithubIcon size={22} />
                 </a>
                 {p.siteUrl && (
                   <a
@@ -49,7 +48,7 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <GlobeIcon size={20} />
+                    <GlobeIcon size={22} />
                   </a>
                 )}
               </div>
@@ -57,7 +56,9 @@ export default function Projects() {
           );
         })}
       </div>
-      <Pager page={view.page} pageCount={view.pageCount} onChange={setPage} />
+      {view.pageCount > 1 && (
+        <Pager page={view.page} pageCount={view.pageCount} onChange={setPage} />
+      )}
     </>
   );
 }

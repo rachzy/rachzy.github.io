@@ -1,20 +1,15 @@
+/* auto margins center the list, and still let it scroll from the top */
 .list {
-  margin: 0;
-  border-bottom: 1px solid rgba(110, 185, 255, 0.14);
+  margin: auto 0;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 12px;
-  padding: 8px 0;
-  font-size: 15px;
-  line-height: 1.35;
-  border-top: 1px solid rgba(110, 185, 255, 0.14);
-}
-
-.group {
-  margin-top: 12px;
+  grid-template-columns: calc(210 * var(--u)) 1fr;
+  gap: calc(24 * var(--u));
+  padding: calc(13 * var(--u)) 0;
+  font-size: max(15px, calc(21 * var(--u)));
+  line-height: 1.4;
 }
 
 .label {
@@ -23,17 +18,17 @@
 
 .value {
   margin: 0;
-  color: var(--text);
 }
 
-@media (max-width: 900px) {
-  .row {
-    grid-template-columns: 104px 1fr;
-    gap: 10px;
-    padding: 6px 0;
-    font-size: 14px;
+@media (max-width: 900px), (max-height: 480px) {
+  .list {
+    margin: 0;
   }
-  .group {
-    margin-top: 10px;
+
+  .row {
+    grid-template-columns: 112px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 16px;
   }
 }

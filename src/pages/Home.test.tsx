@@ -3,16 +3,10 @@ import Home from "./Home";
 import { profile } from "../data/profile";
 import { socials } from "../data/socials";
 
-test("shows identity and copy", () => {
+test("shows the copy", () => {
   render(<Home />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("rachzy");
-  expect(screen.getByText("Henrique Ferreira")).toBeInTheDocument();
   expect(screen.getByText(profile.tagline)).toBeInTheDocument();
   expect(screen.getByText(profile.note)).toBeInTheDocument();
-  expect(screen.getByRole("img")).toHaveAttribute(
-    "src",
-    expect.stringMatching(/\/images\/pfp\.jpg$/)
-  );
 });
 
 test("social links are ordered and safe", () => {

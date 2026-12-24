@@ -4,10 +4,30 @@
   --text: #eaf4ff;
   --text-2: #c3d6ee;
   --text-3: #a9bbd6;
-  --muted: #7f90ab;
-  --line: rgba(110, 185, 255, 0.24);
-  --font-display: "Big Shoulders Display", "Barlow", sans-serif;
-  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --muted: #8a9bb6;
+  --font: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Keep in sync with LEAVE_MS in useRouteTransition.ts. */
+  --leave: 200ms;
+  --vh: 1vh;
+  /* One design pixel: the layout is drawn at 1440x900 and scales to the window. */
+  --u: min(100vw / 1440, 100 * var(--vh) / 900);
+  --edge: 22px;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --vh: 1dvh;
+  }
+}
+
+/* Small screens are drawn at 390x800 instead. */
+@media (max-width: 900px), (max-height: 480px) {
+  :root {
+    --u: min(100vw / 390, 100 * var(--vh) / 800, 1.35px);
+    /* lets the menu words fly past before the page comes in */
+    --enter-delay: 180ms;
+  }
 }
 
 *,
@@ -25,14 +45,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-body);
+  font-family: var(--font);
   overflow: hidden;
 }
 
 #root {
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100 * var(--vh));
   position: relative;
+  overflow: hidden;
 }
 
 button {
@@ -51,4 +71,46 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Page content, see utils/rise.ts. --dir (1 or -1) is set by App. */
+[data-rise] {
+  animation: riseIn 700ms var(--ease) calc(var(--enter-delay, 0ms) + var(--n) * 45ms) backwards;
+}
+
+[data-leaving] [data-rise] {
+  animation: riseOut var(--leave) ease-in forwards;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * 36px));
+  }
+}
+
+@keyframes riseOut {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--dir, 1) * -24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -9,10 +9,10 @@ export const profile: {
   fullName: "Henrique Ferreira",
   tagline: "Software engineer, currently working in OT cybersecurity.",
   interests: "Cybersec, Machine Learning, Astrophysics",
-  note: "BYI: I'm not interested on internships / non-remote jobs; I hate audios; I hv mod/sev ADHD; I usually forget answering people",
+  note: "BYI: I'm not interested on internships / non-remote jobs; I don't listen to long audios; I hv mod/sev ADHD; I usually forget answering people",
 };
 
-export type AboutRow = { label: string; value: string; groupStart?: boolean };
+export type AboutRow = { label: string; value: string };
 
 export const aboutRows: AboutRow[] = [
   { label: "Birthday", value: "February 25th" },
@@ -22,7 +22,7 @@ export const aboutRows: AboutRow[] = [
     label: "Tech fields",
     value: "Cybersecurity, AI/Harness Engineering, Automation, Web",
   },
-  { label: "Based in", value: "Uberlândia, Brasil" },
+  { label: "Based in", value: "Uberlândia, Brazil" },
   {
     label: "Languages",
     value: "Portuguese (native), English (fluent), Japanese (learning)",
@@ -30,7 +30,6 @@ export const aboutRows: AboutRow[] = [
   {
     label: "Interests",
     value: "Astrophysics & Cosmology, Sci-fi, Cybersecurity, Anime & Manga",
-    groupStart: true,
   },
   { label: "Currently playing", value: "Cyberpunk 2077, No Man's Sky, CS2" },
   { label: "Currently reading", value: "Kagurabachi, HxH" },
